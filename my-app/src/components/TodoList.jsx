@@ -4,13 +4,8 @@
 
 import { useState } from 'react'
 import { TodoItem } from './TodoItem'
+import { TodoFilters } from './TodoFilters';
 
-const buttonsList = [
-    { id:'all', text: 'All' },
-    { id:'high', text: 'High' },
-    { id:'medium', text: 'Medium' },
-    { id:'low',text:'Low'}
-]
 
 
 export function TodoList({ tasksList, setTasksList }) {
@@ -50,22 +45,14 @@ export function TodoList({ tasksList, setTasksList }) {
     
     return (
         <>
-            <div className="group-btn-filter" >
-                {
-                    buttonsList.map(item => {
-                        const isActive = currentFilter === item.id ? 'active' : '';
-                                        
-                       return (<button type="button" onClick={()=>handleFilter(item.id)} key={item.id} className={`btn btn-outline-primary ${isActive}`} >{item.text}</button>)
-                    })
-                }
-        </div>    
+        <TodoFilters currentFilter={currentFilter} handleFilter={handleFilter}/>
         <div className="card">
-                <ul className="list-group list-group-flush">
-                    {filtredTasks.length ===0 ?(
+            <ul className="list-group list-group-flush">
+                {filtredTasks.length ===0 ?(
                         <h3>You don`t have any task</h3>
-                    ) : (
-                            filtredTasks.map(task => {
-                                const isEdit =task.id === editId
+                ) : (
+                        filtredTasks.map(task => {
+                            const isEdit =task.id === editId
                                 return (
                                 <TodoItem key={task.id} task={task}
                                     toggleTask={toggleTask}
@@ -77,11 +64,11 @@ export function TodoList({ tasksList, setTasksList }) {
                                     setEditTask={setEditTask}
                                     handleSave={handleSave}
                                     />
-            )})
+                                )})
                     )}
             
-        </ul>
-            </div>
+                </ul>
+        </div>
     </>
     )
 }

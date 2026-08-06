@@ -16,13 +16,9 @@ function App() {
       text: 'creat to-do list',
       priority: 'high',
       done: false
-
     }
   ]);
 
-
- 
-  
 
   return (
     <div className='container'>
